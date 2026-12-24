@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141311">
+<title>jobdesk</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23141311'/%3E%3Crect x='4' y='4' width='8' height='8' fill='%23e06a3f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: dark; --paper: #141311; --paper-2: #1b1916; --paper-3: #232019; --paper-4: #2d2721; --ink: #f1ebe0; --ink-2: #cfc6b7; --muted: #a49a89; --rule: #35302a; --rule-strong: #4a443b; --accent: #e06a3f; --accent-wash: rgba(224,106,63,.14); --good: #7fb495; --bad: #e0836f; --bad-wash: rgba(224,131,111,.12); --applied: #7fb3e0; --applied-wash: rgba(127,179,224,.12); --warn: #d1a24a; --warn-wash: rgba(209,162,74,.12); --track: rgba(255,255,255,.14); --ink-hover: #fffaf0; --toast-bg: #2a251f; --header-bg: rgba(20,19,17,.88); --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif; --sans: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+* { box-sizing: border-box; } [hidden] { display: none !important; } html { background: var(--paper); } ::selection { color: var(--paper-2); background: var(--accent); } body { margin: 0; min-height: 100vh; color: var(--ink); font-family: var(--sans); font-size: 15px; background: var(--paper); overflow-x: hidden; } :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } button, .button-link { font-family: var(--mono); font-size: .68rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; } .app { width: min(1160px, calc(100% - 3.5rem)); margin: 0 auto; padding: 2.2rem 0 6rem; }
+.topbar { position: sticky; top: 0; z-index: 6; background: var(--header-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--rule-strong); } .topbar-inner { width: min(1160px, calc(100% - 3.5rem)); margin: 0 auto; } .masthead { padding: 1.25rem 0 .85rem; } .wordmark { display: flex; align-items: center; gap: .7rem; } .wordmark::before { content: ""; width: 10px; height: 10px; flex: 0 0 auto; background: var(--accent); } .wordmark h1 { margin: 0; font-family: var(--serif); font-size: 2rem; font-weight: 400; line-height: 1; letter-spacing: -.02em; } section { display: none; } section.active { display: block; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 34px; padding: 0 .95rem; color: var(--ink-2); background: var(--paper-3); border: 1px solid var(--rule-strong); border-radius: 6px; cursor: pointer; transition: color .15s, background .15s, border-color .15s; } .btn:hover:not(:disabled) { color: var(--ink); background: var(--paper-4); border-color: var(--ink-2); } .btn:active:not(:disabled) { transform: translateY(1px); } .btn:disabled { opacity: .42; cursor: not-allowed; }
+.btn.primary { color: var(--paper-2); background: var(--ink); border-color: var(--ink); } .btn.primary:hover:not(:disabled) { color: var(--paper-2); background: var(--ink-hover); border-color: var(--ink-hover); } .btn.accent { color: var(--paper-2); background: var(--accent); border-color: var(--accent); } .btn.accent:hover:not(:disabled) { filter: brightness(1.08); } .btn.small { min-height: 28px; padding: 0 .6rem; font-size: .62rem; } .inline-field { display: inline-flex; align-items: center; gap: .4rem; color: var(--muted); font-size: .78rem; } .inline-field input { width: 4.5rem; }
+input[type="number"] { min-height: 34px; padding: 0 .65rem; color: var(--ink); font-family: var(--sans); font-size: .82rem; background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 6px; } input[type="number"]:hover { border-color: var(--ink-2); } input[type="number"]:focus { border-color: var(--accent); } .inline-status { color: var(--muted); font-family: var(--mono); font-size: .64rem; letter-spacing: .04em; line-height: 1.5; }
+.pill { display: inline-flex; align-items: center; gap: .38rem; padding: .18rem .5rem; color: var(--muted); font-family: var(--mono); font-size: .6rem; font-weight: 500; letter-spacing: .09em; text-transform: uppercase; background: var(--paper-3); border: 1px solid var(--rule-strong); border-radius: 4px; white-space: nowrap; } .pill::before { content: ""; width: 5px; height: 5px; flex: 0 0 auto; background: currentColor; } .pill.ready_to_submit, .pill.completed { color: var(--accent); background: var(--accent-wash); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.pill.applied { color: var(--applied); background: var(--applied-wash); border-color: color-mix(in srgb, var(--applied) 40%, transparent); } .pill.failed { color: var(--bad); background: var(--bad-wash); border-color: color-mix(in srgb, var(--bad) 40%, transparent); } .pill.running, .pill.queued, .pill.working, .pill.waiting, .pill.preparing, .pill.filling, .pill.pending { color: var(--warn); background: var(--warn-wash); border-color: color-mix(in srgb, var(--warn) 40%, transparent); } .pill.queued, .pill.duplicate { color: var(--muted); border-color: var(--rule-strong); } .company-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1rem; }
+.company-card { display: flex; flex-direction: column; gap: 1rem; min-width: 0; padding: 1.25rem 1.35rem; background: var(--paper-2); border: 1px solid var(--rule); border-radius: 8px; } .company-card:hover { border-color: var(--rule-strong); } .company-open { display: flex; align-items: center; gap: .55rem; min-width: 0; cursor: pointer; border-radius: 4px; } .company-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; } .dot { width: 7px; height: 7px; flex: 0 0 auto; background: var(--dot-color, var(--accent)); }
+.company-name { overflow: hidden; color: var(--ink); font-size: 1rem; font-weight: 500; letter-spacing: -.01em; text-overflow: ellipsis; white-space: nowrap; } .company-open:hover .company-name { text-decoration: underline; text-underline-offset: 4px; } .company-actions { display: flex; gap: .4rem; flex-wrap: wrap; } .company-archive { display: flex; align-items: center; gap: .55rem; flex-wrap: wrap; padding-top: .85rem; border-top: 1px solid var(--rule); } .company-archive .inline-field { gap: .45rem; } .company-archive .inline-field input[type="number"] { width: 3.6rem; min-height: 28px; padding: 0 .4rem; }
+.company-view-head { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; } .company-view-title { margin: 0; color: var(--ink); font-family: var(--serif); font-size: clamp(1.8rem, 3.2vw, 2.4rem); font-weight: 400; line-height: 1.05; letter-spacing: -.02em; } .job-list { display: grid; gap: 1rem; } .job-card { display: grid; grid-template-columns: minmax(0, 1fr) 148px; gap: 1rem 1.1rem; min-width: 0; padding: 1.25rem 1.35rem; background: var(--paper-2); border: 1px solid var(--rule); border-radius: 8px; } .job-card:hover { border-color: var(--rule-strong); }
+.job-card.applied { border-left: 2px solid var(--applied); } .job-card.expanded { border-color: color-mix(in srgb, var(--accent) 42%, var(--rule-strong)); box-shadow: inset 3px 0 0 var(--accent); } .job-card.expanded.applied { border-color: color-mix(in srgb, var(--applied) 45%, var(--rule-strong)); box-shadow: inset 3px 0 0 var(--applied); } .job-main { min-width: 0; } .job-top { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; } .company-chip { display: inline-flex; align-items: center; gap: .45rem; color: var(--ink-2); font-family: var(--mono); font-size: .63rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+.job-title { display: block; margin: .55rem 0 0; overflow-wrap: anywhere; color: var(--ink); font-family: var(--serif); font-size: clamp(1.35rem, 2.2vw, 1.65rem); font-weight: 400; line-height: 1.1; letter-spacing: -.015em; text-decoration: none; } .job-title:hover { text-decoration: underline; text-underline-offset: 4px; } .job-meta { margin: .45rem 0 0; color: var(--muted); font-family: var(--mono); font-size: .66rem; letter-spacing: .02em; } .job-top .job-meta { margin: 0; }
+.job-desc { max-height: 80px; margin: .75rem 0 0; overflow: auto; overflow-wrap: anywhere; color: var(--ink-2); font-size: .82rem; line-height: 1.6; white-space: pre-wrap; } .job-desc.empty { color: var(--muted); font-style: italic; } details.fit { margin-top: .85rem; color: var(--muted); font-family: var(--mono); font-size: .64rem; } details.fit summary { width: fit-content; padding-bottom: .12rem; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; list-style: none; border-bottom: 1px solid var(--rule-strong); } details.fit summary::-webkit-details-marker { display: none; } details.fit summary:hover { color: var(--ink); }
+.fit-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: .75rem; padding-top: .75rem; border-top: 1px solid var(--rule); } .fit-columns h4 { margin: 0 0 .4rem; font-family: var(--mono); font-size: .58rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; } .fit-columns .positive h4 { color: var(--good); } .fit-columns .negative h4 { color: var(--bad); } .fit-columns ul { margin: 0; padding: 0; list-style: none; } .fit-columns li { position: relative; margin: 0 0 .4rem; padding-left: .85rem; color: var(--ink-2); font-family: var(--sans); font-size: .78rem; line-height: 1.45; }
+.fit-columns li::before { content: ""; position: absolute; top: .65em; left: 0; width: 5px; height: 1px; background: currentColor; opacity: .55; } .fit-columns .negative li::before { color: var(--bad); } .fit-columns .positive li::before { color: var(--good); } .job-rating { display: flex; flex-direction: column; justify-content: center; gap: .5rem; min-width: 0; padding: 1.05rem 1.15rem; background: var(--paper-3); border: 1px solid var(--rule); border-radius: 6px; } .rating-value { color: var(--rating-color, var(--good)); font-family: var(--serif); font-size: 3rem; font-weight: 400; line-height: .9; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.rating-caption { color: var(--muted); font-family: var(--mono); font-size: .57rem; font-weight: 500; letter-spacing: .15em; text-transform: uppercase; } .rating-meter { display: block; height: 3px; overflow: hidden; border-radius: 4px; background: var(--track); } .rating-meter > span { display: block; height: 100%; width: calc(var(--pct, 0) * 1%); background: var(--rating-color, var(--good)); } .job-rating.high { --rating-color: var(--good); } .job-rating.mid { --rating-color: var(--warn); } .job-rating.low { --rating-color: var(--bad); }
+.job-foot { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: .85rem; flex-wrap: wrap; min-width: 0; padding: .85rem 0 0; border-top: 1px solid var(--rule); } .job-actions { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; } .text-action { padding: 0 0 .12rem; color: var(--ink-2); font-family: var(--mono); font-size: .64rem; font-weight: 500; letter-spacing: .07em; text-transform: uppercase; text-decoration: none; background: none; border: 0; border-bottom: 1px solid transparent; cursor: pointer; }
+.text-action:hover { border-bottom-color: currentColor; } .text-action.open { display: inline-flex; align-items: center; gap: .3rem; } .text-action.open svg { width: 11px; height: 11px; } .job-app { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; min-width: 0; max-width: 60%; } .job-actions .btn, .job-actions .pill { width: auto; } .job-app-reason { margin: 0 0 .3rem; color: var(--muted); font-family: var(--mono); font-size: .62rem; line-height: 1.5; } .job-app-reason:last-child { margin-bottom: 0; }
+.progress { position: relative; height: 2px; margin-top: .9rem; overflow: hidden; border-radius: 4px; background: var(--track); } .progress > span { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--accent); } .progress.active > span { width: 34%; animation: sweep 1.3s ease-in-out infinite; } .progress.done > span { width: 100%; background: var(--good); } .progress.failed > span { width: 100%; background: var(--bad); } .progress.paused > span { width: 100%; background: var(--warn); } @keyframes sweep { 0% { transform: translateX(-110%); } 100% { transform: translateX(310%); } }
+.job-progress-panel { grid-column: 1 / -1; min-width: 0; padding: .95rem 1.1rem; background: var(--paper-3); border: 1px solid var(--rule); border-radius: 6px; } .job-progress-head { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; } .job-step { color: var(--ink-2); font-family: var(--mono); font-size: .66rem; line-height: 1.5; } .job-progress-panel .progress { margin-top: .75rem; } .blocker-box { margin-top: 1rem; padding: .9rem 1rem; background: var(--warn-wash); border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent); border-radius: 6px; }
+.blocker-head { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; } .blocker-msg { color: var(--ink); font-size: .82rem; line-height: 1.5; } .blocker-instruction { margin: .55rem 0 0; color: var(--muted); font-family: var(--mono); font-size: .64rem; line-height: 1.5; } .blocker-links { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; margin-top: .65rem; } .blocker-url { color: var(--accent); font-family: var(--mono); font-size: .64rem; line-height: 1.45; text-decoration: underline; text-underline-offset: 3px; word-break: break-all; } .blocker-url:hover { color: var(--ink-hover); }
+.job-log { grid-column: 1 / -1; min-width: 0; margin: 0; padding: .75rem .9rem; background: var(--paper-3); border: 1px solid var(--rule); border-radius: 6px; } .job-log summary { cursor: pointer; color: var(--muted); font-size: .75rem; letter-spacing: .05em; text-transform: uppercase; user-select: none; } .job-log-lines { margin-top: .65rem; max-height: 11rem; overflow-y: auto; font-family: var(--mono); font-size: .74rem; line-height: 1.6; color: var(--muted); white-space: pre-wrap; } .job-log-line { padding: .08rem 0; } .job-log-time { color: var(--muted); margin-right: .5rem; }
+.empty { padding: 1.5rem 1.4rem; text-align: left; background: var(--paper-2); border: 1px solid var(--rule); border-radius: 8px; color: var(--muted); font-family: var(--mono); font-size: .72rem; } .loading-row { display: flex; align-items: center; gap: .65rem; padding: 1.2rem 0; color: var(--muted); font-family: var(--mono); font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; } .spinner { width: 12px; height: 12px; border: 1.5px solid var(--rule-strong); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; } @keyframes spin { to { transform: rotate(360deg); } }
+.run-head { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; } .run-meta { display: flex; gap: 1.2rem; flex-wrap: wrap; margin-top: .5rem; color: var(--muted); font-family: var(--mono); font-size: .66rem; letter-spacing: .02em; } .run-meta strong { color: var(--ink-2); font-weight: 500; } .run-message { margin: .6rem 0 0; color: var(--bad); font-family: var(--mono); font-size: .68rem; line-height: 1.5; }
+.pipeline-log-panel { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: rgba(22,20,18,.97); border: 1px solid var(--rule-strong); border-bottom: 0; border-radius: 12px 12px 0 0; box-shadow: 0 -12px 32px rgba(0,0,0,.48); padding: .75rem max(1.25rem, calc((100% - 1160px) / 2)) .9rem; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); } .pipeline-log-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .35rem; color: var(--ink); font-size: .78rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.pipeline-log { max-height: 9rem; overflow-y: auto; font-family: var(--mono); font-size: .76rem; line-height: 1.6; color: var(--muted); white-space: pre-wrap; } .pipeline-log-line { padding: .05rem 0; } body:has(.pipeline-log-panel:not([hidden])) main { padding-bottom: 12rem; }
+.status-toast { position: fixed; top: 1.2rem; right: 1.2rem; z-index: 50; max-width: min(380px, calc(100% - 2rem)); padding: .75rem 1rem; color: #f1ebe0; font-family: var(--mono); font-size: .68rem; line-height: 1.5; background: var(--toast-bg); border: 1px solid var(--rule-strong); border-left: 3px solid var(--rule-strong); border-radius: 6px; box-shadow: 0 12px 30px rgba(0,0,0,.45); opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity .16s, transform .16s; } .status-toast.show { opacity: 1; transform: translateY(0); } .status-toast.error { border-left-color: var(--bad); } .status-toast.ok { border-left-color: var(--good); }
+@media (max-width: 900px) { .app, .topbar-inner { width: calc(100% - 2.25rem); } } @media (max-width: 760px) { .job-card { grid-template-columns: 1fr; gap: .9rem; } .job-rating { flex-direction: row; align-items: center; gap: .85rem; padding: .85rem 1rem; } .rating-value { font-size: 2rem; } .rating-meter { flex: 1; } .rating-caption { display: none; } .job-app { max-width: 100%; } .fit-columns { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .app, .topbar-inner { width: calc(100% - 1.5rem); } .wordmark h1 { font-size: 1.75rem; } .company-grid { grid-template-columns: 1fr; } .company-card { padding: 1rem; gap: .9rem; } .company-view-head { margin-bottom: 1.25rem; } .job-card { gap: .85rem; padding: 1rem; } .job-foot { padding: .75rem 0 0; } .job-progress-panel, .job-log, .blocker-box, .job-rating { padding: .85rem .9rem; } .job-title { font-size: 1.4rem; } } @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><div class="masthead"><div class="wordmark"><h1>jobdesk</h1></div></div></div></header>
+<main class="app">
+  <section id="companies-view" class="active"><div id="companies" class="company-grid"></div></section>
+  <section id="company-view">
+    <div class="company-view-head"><button class="btn small" id="back-companies" type="button" data-back>&larr; Back</button><h2 id="company-title" class="company-view-title">Company</h2></div>
+    <div id="jobs-loading" class="loading-row" hidden><span class="spinner"></span> Loading jobs</div>
+    <div id="jobs-message" class="inline-status"></div>
+    <div id="jobs-list" class="job-list"></div>
+    <div id="jobs-empty" class="empty" hidden>No jobs found.</div>
+  </section>
+</main>
+<aside id="pipeline-log-panel" class="pipeline-log-panel" hidden>
+  <div class="pipeline-log-head"><span id="pipeline-log-title">Pipeline run</span><span class="run-head"><span id="run-pill" class="pill queued">idle</span><span id="pipeline-status" class="inline-status"></span></span></div>
+  <div class="run-meta" id="run-meta"></div>
+  <p class="run-message" id="run-message" hidden></p>
+  <div class="progress" id="run-progress"><span></span></div>
+  <div id="pipeline-log" class="pipeline-log"></div>
+</aside>
+<div id="toast" class="status-toast" role="status" aria-live="polite"></div>
+<script>
+const ACCENTS = ["#E06A3F", "#7FB495", "#7FB3E0", "#D1A24A", "#B79AC6"]; const state = { view: "companies", company: "", companyName: "", companies: [], jobs: [], jobsKey: null, pipelineRunKey: null, companiesKey: null, jobsLoading: false }; const $ = (id) => document.getElementById(id); const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); async function api(path, options = {}) { const headers = options.body !== undefined ? { "content-type": "application/json" } : {}; const res = await fetch(path, { headers, ...options }); const text = await res.text(); let data = null;
+try { data = text ? JSON.parse(text) : null; } catch (_) { data = text; } if (!res.ok) throw new Error((data && data.error) || data || res.statusText); return data; } function toast(message, kind = "") { const el = $("toast"); el.textContent = message; el.className = "status-toast show " + kind; setTimeout(() => { el.className = "status-toast"; }, 2600); } function companyColor(slug) { let hash = 0; for (const character of slug) hash = (hash * 31 + character.charCodeAt(0)) >>> 0; return ACCENTS[hash % ACCENTS.length]; }
+const jobKey = (company, jobId) => `${company}/${jobId}`;
+async function loadCompanies() { try { const companies = await api("/api/companies"); const key = JSON.stringify(companies); state.companies = companies; if (state.company) updateCompanyHeader(); if (key !== state.companiesKey) { state.companiesKey = key; renderCompanies(); } } catch (e) { toast(e.message, "error"); } } function renderCompanies() {
+  $("companies").innerHTML = state.companies.map(c => {
+    return `
+    <article class="company-card">
+      <div class="company-open" role="button" tabindex="0" data-open-company="${esc(c.slug)}" data-company-name="${esc(c.name)}" aria-label="Open jobs for ${esc(c.name)}"><span class="dot" style="--dot-color:${companyColor(c.slug)}"></span><span class="company-name">${esc(c.name)}</span></div>
+      <div class="company-actions">
+        <button class="btn small" data-run-company="${esc(c.slug)}" data-run-stage="list-jobs" type="button">List</button>
+        <button class="btn small" data-run-company="${esc(c.slug)}" data-run-stage="fetch-job-pages" type="button">Fetch</button>
+        <button class="btn small" data-run-company="${esc(c.slug)}" data-run-stage="parse-jobs" type="button">Parse</button>
+        <button class="btn small" data-run-company="${esc(c.slug)}" data-run-stage="score-jobs" type="button">Score</button>
+        <button class="btn small primary" data-run-company="${esc(c.slug)}" data-run-stage="all" type="button" title="Run full pipeline">Run All</button>
+      </div>
+      <div class="company-archive">
+        <label class="inline-field">Archive older than <input type="number" min="0" value="30" data-archive-older-than-days="${esc(c.slug)}" aria-label="Archive days for ${esc(c.name)}"> days</label>
+        <button class="btn small" data-archive-company="${esc(c.slug)}" type="button">Archive</button>
+      </div>
+    </article>`; }).join("");
+} function showView(view) { state.view = view; $("companies-view").classList.toggle("active", view === "companies"); $("company-view").classList.toggle("active", view === "company"); } function updateCompanyHeader() { const c = state.companies.find(item => item.slug === state.company); $("company-title").textContent = (c && c.name) || state.companyName || state.company; } function resetJobs() { state.jobs = []; state.jobsKey = null; $("jobs-list").innerHTML = ""; $("jobs-empty").hidden = true; $("jobs-message").textContent = ""; }
+function openCompany(slug, name) { state.company = slug; state.companyName = name || slug; resetJobs(); updateCompanyHeader(); showView("company"); window.scrollTo({ top: 0, behavior: "smooth" }); loadJobs(); loadPipelineRun(); } function backToCompanies() { state.company = ""; state.companyName = ""; resetJobs(); showView("companies"); window.scrollTo({ top: 0, behavior: "smooth" }); loadCompanies(); loadPipelineRun(); } async function loadJobs(options = {}) { if (!state.company) return; const silent = options.silent === true; if (state.jobsLoading && silent) return; state.jobsLoading = true; if (!silent) $("jobs-loading").hidden = false; const slug = state.company; try {
+    const data = await api(`/api/jobs?company=${encodeURIComponent(slug)}`);
+if (state.company !== slug) return; const jobs = data.jobs || []; const key = JSON.stringify(jobs); state.jobs = jobs; if (key !== state.jobsKey) { state.jobsKey = key; renderJobs(); } } catch (e) { if (!silent) toast(e.message, "error"); } finally { state.jobsLoading = false; $("jobs-loading").hidden = true; } } function fitDetails(job) { const positives = Array.isArray(job.positives) ? job.positives : []; const negatives = Array.isArray(job.negatives) ? job.negatives : [];
+if (!positives.length && !negatives.length) return "";
+  const list = (items) => items.map(item => `<li>${esc(item)}</li>`).join("") || "<li>None</li>";
+  return `<details class="fit"><summary>Why this match</summary><div class="fit-columns"><div class="positive"><h4>Positive</h4><ul>${list(positives)}</ul></div><div class="negative"><h4>Negative</h4><ul>${list(negatives)}</ul></div></div></details>`;
+} function pendingAction(job) {
+  const status = job.pending || "";
+  if (status === "pending") return `<span class="pill queued">Pending</span>`;
+  if (status === "in_progress") return `<span class="pill waiting">In progress</span>`;
+  if (status === "applied") return `<span class="pill applied">Applied</span>`;
+  if (status === "blocked") return `<span class="pill waiting">Blocked</span><button class="btn small" data-apply data-company="${esc(job.company)}" data-job-id="${esc(job.job_id)}" type="button">Apply</button>`;
+  if (status === "failed") return `<span class="pill failed">Failed</span><button class="btn small" data-apply data-company="${esc(job.company)}" data-job-id="${esc(job.job_id)}" type="button">Apply</button>`;
+  return `<button class="btn small primary" data-apply data-company="${esc(job.company)}" data-job-id="${esc(job.job_id)}" type="button">Apply</button>`;
+}
+function renderJobs() { $("jobs-empty").hidden = state.jobs.length > 0; $("jobs-list").innerHTML = state.jobs.map(job => {
+const rating = job.rating ?? 0; const band = rating >= 75 ? "high" : rating >= 50 ? "mid" : "low"; const meta = [job.role, job.level, job.country].filter(Boolean).join(" · ");
+  const description = job.description ? `<p class="job-desc">${esc(job.description)}</p>` : `<p class="job-desc empty">No description stored.</p>`;
+  return `<article class="job-card">
+    <div class="job-main">
+      <div class="job-top"><span class="company-chip"><span class="dot" style="--dot-color:${companyColor(job.company)}"></span>${esc(job.company_name)}</span><span class="job-meta">${esc(job.job_id)}</span></div>
+      <a class="job-title" href="${esc(job.job_url)}" target="_blank" rel="noreferrer">${esc(job.title)}</a>
+      ${meta ? `<p class="job-meta">${esc(meta)}</p>` : ""}${description}${fitDetails(job)}
+    </div>
+    <div class="job-rating ${band}" style="--pct:${Math.max(0, Math.min(100, Number(rating) || 0))}"><span class="rating-value">${job.rating ?? "-"}</span><span class="rating-caption">Match / 100</span><span class="rating-meter" aria-hidden="true"><span></span></span></div>
+    <div class="job-foot">
+      <div class="job-actions"><a class="text-action open" href="${esc(job.job_url)}" target="_blank" rel="noreferrer">Open posting <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg></a></div>
+      <div class="job-app">${pendingAction(job)}</div>
+    </div>
+  </article>`;
+}).join(""); }
+$("jobs-list").addEventListener("click", async (event) => {
+  const button = event.target.closest("[data-apply]");
+  if (!button) return;
+  const { company, jobId } = button.dataset;
+  try {
+    await api("/api/pending", { method: "POST", body: JSON.stringify({ company, job_id: jobId }) });
+    toast("Added to pending list.");
+    state.jobsKey = null;
+    await loadJobs({ silent: true });
+  } catch (e) { toast(e.message, "error"); }
+});
+$("companies").addEventListener("click", async (event) => {
+  const open = event.target.closest("[data-open-company]");
+  if (open) { openCompany(open.dataset.openCompany, open.dataset.companyName); return; }
+  const runButton = event.target.closest("[data-run-company]");
+  if (runButton) {
+    try { await api(`/api/companies/${encodeURIComponent(runButton.dataset.runCompany)}/run/${runButton.dataset.runStage}`, { method: "POST" }); state.pipelineRunKey = null; await loadPipelineRun(); toast(`${runButton.dataset.runStage} run started.`); }
+    catch (e) { toast(e.message, "error"); }
+    return;
+  }
+  const archive = event.target.closest("[data-archive-company]");
+  if (archive) {
+    const slug = archive.dataset.archiveCompany;
+    const input = archive.closest(".company-archive").querySelector("[data-archive-older-than-days]");
+    const raw = Number(input ? input.value : 30);
+    const olderThanDays = Number.isFinite(raw) && raw >= 0 ? Math.floor(raw) : 30;
+    try { await api("/api/archive", { method: "POST", body: JSON.stringify({ company: slug, older_than_days: olderThanDays }) }); state.pipelineRunKey = null; await loadPipelineRun(); toast(`Archive started for ${slug}.`); }
+    catch (e) { toast(e.message, "error"); }
+    return;
+  }
+  const card = event.target.closest(".company-card");
+  if (card && !event.target.closest("button, input, label, a")) {
+    const openTarget = card.querySelector("[data-open-company]");
+    if (openTarget) openCompany(openTarget.dataset.openCompany, openTarget.dataset.companyName);
+  }
+});
+$("companies").addEventListener("keydown", (event) => {
+  if (event.key !== "Enter" && event.key !== " ") return;
+  const open = event.target.closest("[data-open-company]");
+  if (!open) return;
+  event.preventDefault();
+  openCompany(open.dataset.openCompany, open.dataset.companyName);
+});
+$("back-companies").addEventListener("click", backToCompanies);
+async function loadPipelineRun() { try {
+const run = await api("/api/pipeline-runs/latest"); const key = JSON.stringify(run); if (key === state.pipelineRunKey) return; state.pipelineRunKey = key; const pill = $("run-pill"); const progress = $("run-progress"); if (!run) { pill.textContent = "idle"; pill.className = "pill queued"; $("pipeline-status").textContent = "No pipeline run yet."; $("run-meta").textContent = ""; $("run-message").hidden = true; $("run-message").textContent = ""; progress.className = "progress"; progress.innerHTML = "<span></span>"; $("pipeline-log-panel").hidden = true; $("pipeline-log").innerHTML = ""; return; } pill.textContent = run.status; pill.className = "pill " + run.status;
+$("pipeline-status").textContent = "Run " + run.id + (run.company ? " · " + run.company : " · all companies");
+    $("run-meta").innerHTML = `<span>Stage <strong>${esc(run.stage)}</strong></span><span>Processed <strong>${run.processed}</strong></span><span>Failed <strong>${run.failed}</strong></span>`;
+$("run-message").hidden = !run.message; $("run-message").textContent = run.message || ""; const statusClass = run.status === "running" ? "active" : run.status === "completed" ? "done" : run.status === "failed" ? "failed" : ""; progress.className = "progress " + statusClass; progress.innerHTML = run.status === "running" ? "<span></span>" : '<span style="width:100%"></span>'; const logs = run.logs || [];
+    if (logs.length) { $("pipeline-log-panel").hidden = false; $("pipeline-log-title").textContent = `Pipeline run #${run.id}`; const logEl = $("pipeline-log"); logEl.innerHTML = logs.map(line => `<div class="pipeline-log-line">${esc(line)}</div>`).join(""); logEl.scrollTop = logEl.scrollHeight; }
+else $("pipeline-log-panel").hidden = true; } catch (e) { toast(e.message, "error"); } } loadCompanies(); loadPipelineRun(); setInterval(() => { loadPipelineRun(); if (state.view === "companies") loadCompanies(); else if (state.view === "company") loadJobs({ silent: true }); }, 1000);
+</script>
+</body>
+</html>

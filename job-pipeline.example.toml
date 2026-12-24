@@ -1,0 +1,38 @@
+# Copy this file to job-pipeline.toml and adjust it.
+#
+# API keys are read from the environment variable named below. They are never
+# written into this file.
+
+[candidate]
+experience = """
+Example: 8 years building distributed backend services and developer tooling.
+"""
+skills = """
+Example: Rust, Go, distributed systems, PostgreSQL, Kubernetes.
+"""
+preferences = """
+Example: Remote-friendly, product-focused teams, strong engineering culture,
+no on-call-heavy roles.
+"""
+match_guidance = """
+Example:
+- Infrastructure/platform teams close to developer productivity.
+- Backend services where reliability and latency matter.
+- Smaller teams with end-to-end ownership.
+"""
+
+[data]
+database = "data/jobdesk.sqlite"
+
+[scoring]
+provider = "openrouter"
+model = "mistralai/mistral-5-nano"
+base_url = "https://openrouter.ai/api/v1"
+api_key_env = "OPEN_ROUTER_API_KEY"
+max_tokens = 4096
+max_attempts = 5
+retry_initial_ms = 500
+retry_max_ms = 30000
+
+[archive]
+older_than_days = 30
